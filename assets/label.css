@@ -1,0 +1,83 @@
+/* label.css - halaman Cetak label (label.php). Dipisah dari style.css agar style.css tidak berubah. */
+
+/* ---------- tampilan layar ---------- */
+.label-tata { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; margin-top: 1.2rem; }
+.label-isian fieldset { border: 0; margin: 0 0 1.1rem; padding: 0; }
+.label-isian legend { font-family: var(--huruf-judul); font-weight: 800; font-size: 1.15rem; margin-bottom: .4rem; }
+.label-isian .kolom { margin-bottom: .7rem; }
+.label-isian label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.label-isian textarea.input { resize: vertical; min-height: 3.2rem; font: inherit; }
+.label-isian .sub { display: block; margin-top: .3rem; font-size: .85rem; color: var(--teks-lembut, inherit); opacity: .85; }
+.label-isian label .sub { display: inline; margin: 0; text-transform: none; letter-spacing: 0; }
+.label-isian .centang { display: flex; gap: .55rem; align-items: center; font-weight: 500; margin: .35rem 0; cursor: pointer; }
+.label-isian .centang input { width: 1.05rem; height: 1.05rem; accent-color: var(--aksen); }
+.label-pilihan { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1rem; }
+.label-dua { display: grid; grid-template-columns: 1fr 7rem; gap: .8rem; }
+.label-pratinjau { position: sticky; top: 6rem; }
+.label-pratinjau .kontrol-judul { margin: 0 0 .4rem; }
+
+/* ---------- label (ukuran asli 100 x 150 mm, hitam-putih agar jelas di printer thermal) ---------- */
+.label-cetak {
+  width: 100mm; height: 150mm; box-sizing: border-box; overflow: hidden;
+  padding: 4mm; background: #fff; color: #000;
+  font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.3;
+  border: 1px solid #000; border-radius: 2mm; box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  display: flex; flex-direction: column; gap: 2mm;
+}
+.label-cetak * { color: #000; }
+.lb-kepala { display: flex; justify-content: space-between; align-items: center; gap: 2mm; padding-bottom: 2mm; border-bottom: 1.5pt solid #000; }
+.lb-eks { display: flex; align-items: center; gap: 2mm; min-width: 0; }
+.lb-eks img { width: 11mm; height: 11mm; object-fit: contain; }
+.lb-eks strong { display: block; font-size: 12pt; }
+.lb-eks span { display: block; font-size: 8pt; }
+.lb-layanan { font-size: 18pt; font-weight: 800; padding: 1mm 3mm; border: 1.5pt solid #000; border-radius: 1.5mm; white-space: nowrap; }
+.lb-blok { border: 1pt solid #000; border-radius: 1.5mm; padding: 2mm 2.5mm; overflow-wrap: anywhere; }
+.lb-judul { font-size: 7.5pt; font-weight: 800; letter-spacing: .12em; margin-bottom: .8mm; }
+.lb-penerima { flex: 1 1 auto; min-height: 0; }
+.lb-nama { font-size: 14pt; font-weight: 800; line-height: 1.2; }
+.lb-hp { font-size: 11pt; font-weight: 700; margin-bottom: .8mm; }
+.lb-wilayah { margin-top: .8mm; font-size: 8.5pt; text-transform: uppercase; }
+.lb-pos { margin-top: 1mm; font-size: 16pt; font-weight: 800; letter-spacing: .06em; }
+.lb-pos span { font-size: 7.5pt; letter-spacing: .1em; vertical-align: middle; }
+.lb-patokan { font-style: italic; }
+.lb-pengirim { font-size: 8.5pt; }
+.lb-paket { display: grid; grid-template-columns: 1fr 1fr 1.6fr; border: 1pt solid #000; border-radius: 1.5mm; }
+.lb-paket > div { padding: 1.2mm 2mm; border-left: 1pt solid #000; }
+.lb-paket > div:first-child { border-left: 0; }
+.lb-paket span { display: block; font-size: 7pt; letter-spacing: .05em; text-transform: uppercase; }
+.lb-paket strong { font-size: 10.5pt; }
+.label-cetak.tanpa-ongkir .lb-paket { grid-template-columns: 1fr 1fr; }
+.label-cetak.tanpa-ongkir .lb-ongkir { display: none; }
+.lb-baris { font-size: 9pt; overflow-wrap: anywhere; }
+.lb-baris > span:first-child { font-weight: 700; }
+.lb-catatan { font-weight: 700; }
+.lb-kaki { margin-top: auto; padding-top: 2mm; border-top: 1pt dashed #000; font-size: 8.5pt; }
+.lb-garis { display: inline-block; width: 52mm; border-bottom: 1pt solid #000; height: 4mm; vertical-align: bottom; }
+.lb-tanggal { margin-top: 1mm; font-size: 7.5pt; }
+.label-cetak .lb-kosong { color: #8a8a8a; }
+.label-cetak [hidden] { display: none !important; }
+
+@media (max-width: 860px) {
+  .label-tata { grid-template-columns: minmax(0, 1fr); }
+  .label-pratinjau { position: static; overflow-x: auto; }
+  .label-cetak { margin: 0 auto; }
+}
+@media (max-width: 440px) {
+  .label-pratinjau .label-cetak { zoom: .84; }   /* pratinjau di HP diperkecil; hasil cetak tetap 10 x 15 cm */
+}
+
+/* ---------- saat dicetak: hanya label yang keluar ----------
+   label.js menyalin label ke #area-cetak (anak langsung <body>); bagian lain halaman disembunyikan. */
+#area-cetak { display: none; }
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  html::before, html::after, body::before, body::after { display: none !important; content: none !important; }
+  body > *:not(#area-cetak) { display: none !important; }
+  #area-cetak { display: block !important; }
+  #area-cetak .label-cetak {
+    margin: 0; box-shadow: none; border-radius: 0; break-inside: avoid;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  #area-cetak .lb-kosong { visibility: hidden; }   /* isian kosong dicetak sebagai ruang kosong */
+  html.cetak-a4 #area-cetak .label-cetak { border: 1pt dashed #000; }   /* garis gunting di kertas A4 */
+}
